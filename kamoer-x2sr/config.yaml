@@ -1,0 +1,34 @@
+name: Kamoer X2SR Local Proxy
+version: "0.1.0"
+slug: kamoer_x2sr
+description: >-
+  Local-control proxy for the Kamoer X2SR auto water changer — runs it entirely
+  on your LAN (local MQTT / Home Assistant), no vendor cloud.
+url: https://github.com/ffirenmatana/kamoer-x2sr-addon
+arch:
+  - aarch64
+  - amd64
+  - armv7
+  - armhf
+  - i386
+init: false
+# host_network so the add-on can bind the port the pump dials on the host's LAN IP
+host_network: true
+startup: services
+boot: auto
+options:
+  product_key: ""
+  device_name: ""
+  device_secret: ""
+  lan_prefix: ""
+  broker_host: "127.0.0.1"
+  broker_port: 1883
+  listen_port: 8883
+schema:
+  product_key: str
+  device_name: str
+  device_secret: str
+  lan_prefix: str
+  broker_host: str
+  broker_port: port
+  listen_port: port
